@@ -1,0 +1,18 @@
+# Copyright (c) 2016 Tony Kuzub, contributor and maintainer (i@like.audio). Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca).
+# The M417 Ambient Compensator's DSP: a sensing microphone (the KEY) sets the programme's gain, CONT or GATED, with the
+# insert's JSON settings. Its own workspace: the Ward-Beck Plugin-Core inserts (wbs-inserts) take it by git URL
+# (WBSps.ca/.cargo/config.toml points it at the Tap's clone); the Audio Tap runs it as a rack module and in each venue
+# PA zone.
+#   cargo test     (in this folder)
+[package]
+name = "wbs-ambient-compensator"
+version = "26.12.13"
+edition = "2021"
+license = "Apache-2.0"
+description = "Ward-Beck M417 Ambient Compensator: the programme follows the crowd heard by a sensing microphone (continuous or gated)"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde_json = "1"
