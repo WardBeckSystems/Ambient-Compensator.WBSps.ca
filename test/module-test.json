@@ -1,0 +1,7 @@
+{
+  "views": [],
+  "rust": {"manifest": "modules/Ambient-Compensator.WBSps.ca/rust/Cargo.toml"},
+  "api": [
+    {"path": "/api/racks", "keys": ["modules", "racks"]}
+  ]
+}
