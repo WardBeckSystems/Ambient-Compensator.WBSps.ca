@@ -19,6 +19,7 @@
  */
 
 import type { InsertFace, Panel } from '../../src/modules/insert-rack';
+import { keyName } from '../../src/modules/insert-kit';
 import { dotName } from '../../src/views/xtm/lib/dot-name';
 
 const W = 55.49, L = 14, R = 41.5;
@@ -55,7 +56,8 @@ const PANEL: Panel = {
     { kind: 'led', label: 'IN', at: [W / 2, 46], colour: 'red', meter: 'lamp' },
     { kind: 'wire', from: [W / 2, 46], to: [W / 2, 34] },
     { kind: 'push', key: 'insert', label: 'IN (lit: compensating)', at: [W / 2, 34], d: 9, colour: 'red' },
-    { kind: 'text', at: [W / 2 + 9, 30], s: 'IN', size: 2.4 },
+    // its short name letter over letter beside the key (user, 2026-12-13: every on key named as the M466's EQ / INS)
+    keyName('AMB', [W / 2, 34]),
   ],
 };
 
