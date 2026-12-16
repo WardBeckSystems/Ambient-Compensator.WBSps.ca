@@ -10,7 +10,7 @@ It stands in two places:
   one red list: CONT or GATED, then the sensing microphone (any flow). A microphone picked switches AMB in. It works on
   the zone's programme before LEVEL, so the talkback is not raised.
 - **As a keyed insert** on any flow (its RECEIVER the programme, its KEY the sensing microphone), output
-  `<source>.Compensated`, for the PROCESSING → LEVEL rack ([`web/M417.ts`](web/M417.ts), `m417Faces(n)`).
+  `<source>.Compensated`, for the PROCESSING → LEVEL bucket ([`web/M417.ts`](web/M417.ts), `m417Faces(n)`).
 
 | Part | What it does |
 |---|---|
@@ -35,7 +35,7 @@ little each sample, as the POD16's fades do. The pause detector is the A566 DIAL
 `cargo test` there), and the face, [`web/M417.ts`](web/M417.ts).
 [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core) takes the crate by git URL and wraps it
 as a keyed insert (`inserts/src/repo_modules.rs`, golden `inserts/tests/golden/M417.json`); the
-[Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs it as a rack module (`apps/racks`,
+[Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) runs it as a bucket module (`apps/racks`,
 `/api/racks`) and in each zone of the places (PLACE.STAGE.WBSps.ca `rust/venues`, `/api/<place>` `{zone, amb, amb_src,
 amb_settings}`); this repo is a submodule of both. The M495's AMB key is drawn by PLACE.STAGE.WBSps.ca
 `web/loudspeakers.ts`.
