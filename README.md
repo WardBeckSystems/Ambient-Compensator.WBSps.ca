@@ -82,7 +82,7 @@ programme has no pauses, and set LEAK. Push SET when the house is as you want it
 | M417 | key | any MXL flow (KEY); none: its own input | 1 … 64 | the rate of the flow |
 | M417 | out | `wbs-rack-m417`, named `<source>.Compensated` | as the input | as the input |
 
-Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m417/mode` is `GetRacksM417Mode` and `SetRacksM417Mode`.
+Control by a protocol: each line of [Parameters](#parameters) has the same path in NMOS IS-12, NMOS IS-07 (a tally), Ember+ and SMPTE ST 2138. By RPC, `racks/m417/mode` is `GetRacksM417Mode` and `SetRacksM417Mode`; by OSC, the address `/racks/m417/mode`.
 <!-- /made:io -->
 
 ## API
