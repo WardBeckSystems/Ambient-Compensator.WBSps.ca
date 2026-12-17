@@ -39,6 +39,7 @@ const PAUSE_HOLD_S: f32 = 0.25;
 const DETECT_S: f32 = 0.02;
 const FLOOR: f32 = 1e-12;
 
+/// The M417 Ambient Compensator: one instance for each programme flow, with its settings and what it hears of the crowd.
 pub struct M417 {
     insert: bool,
     gated: bool,
@@ -61,6 +62,7 @@ pub struct M417 {
 }
 
 impl M417 {
+    /// Makes a compensator, IN lit, in CONT, with the defaults: RATIO 0.5, MAX GAIN 10 dB, RESPONSE 10 s, REF −50 dBFS, no LEAK.
     pub fn new() -> M417 {
         M417 {
             insert: true, gated: false, ratio: 0.5, max_db: 10.0, response_s: 10.0, ref_db: -50.0, leak_db: -60.0, rate: 48000,
@@ -127,7 +129,7 @@ impl Default for M417 {
 
 /// The insert's face (the shape of Ward-Beck-Plugin-Core's `Dsp` trait, which wraps it: inserts/src/repo_modules.rs).
 impl M417 {
-    /// Why: without a KEY there is no crowd to follow: straight through.
+    /// Processes one block without a KEY: there is no crowd to follow, so the audio goes straight through.
     pub fn process(&mut self, sample_rate: u32, _chans: &mut [&mut [f32]]) {
         // no KEY: nothing to follow, straight through
         if sample_rate > 0 {
@@ -135,7 +137,7 @@ impl M417 {
         }
         self.keyed_now = false;
     }
-    /// Why: the programme `chans` (planar, in place) and the sensing microphone `key`.
+    /// Processes one block: the programme `chans` (planar, in place) follows the crowd in the sensing microphone `key`. Adds no delay.
     pub fn process_keyed(&mut self, sample_rate: u32, chans: &mut [&mut [f32]], key: &[&[f32]]) {
         if sample_rate == 0 || key.is_empty() || chans.is_empty() {
             return self.process(sample_rate, chans);
@@ -151,13 +153,16 @@ impl M417 {
         }
         self.run(chans, key);
     }
+    /// Says that the module takes a KEY input (always true): a host then asks for the sensing microphone.
     pub fn keyed(&self) -> bool {
         true
     }
+    /// Gives the settings to save, as JSON: `insert`, `mode` (0 CONT, 1 GATED), `ratio`, `max_gain_db`, `response_s`, `ref_db`, `leak_db`.
     pub fn settings(&self) -> Value {
         json!({"insert": self.insert, "mode": if self.gated { 1 } else { 0 }, "ratio": self.ratio, "max_gain_db": self.max_db,
                "response_s": self.response_s, "ref_db": (self.ref_db * 10.0).round() / 10.0, "leak_db": self.leak_db, "set": false})
     }
+    /// Changes the settings that `c` names. `set` makes the crowd now REF. A wrong name or value changes nothing and is the error.
     pub fn set(&mut self, c: &Map<String, Value>) -> Result<(), String> {
         let mut s = (self.insert, self.gated, self.ratio, self.max_db, self.response_s, self.ref_db, self.leak_db);
         let mut set = false;
@@ -180,6 +185,7 @@ impl M417 {
         }
         Ok(())
     }
+    /// Gives the lamps and the screen, as JSON: `noise_db` (the crowd), `gain_db`, `sampling`, `keyed` and `g1` … `g15`.
     pub fn meters(&self) -> Value {
         let on = self.insert && self.keyed_now;
         let g = if on { self.gain_db } else { 0.0 };

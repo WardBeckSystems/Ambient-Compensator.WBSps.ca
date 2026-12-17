@@ -4,15 +4,23 @@
 stadium, where the crowd rises and falls: a sensing microphone in the zone sets the zone's level. The louder the crowd
 over REF, the louder the programme: RATIO dB of programme for each dB of crowd, up to MAX GAIN, never below unity.
 
-It stands in two places:
+## How to use
 
-- **Each venue PA zone** (MONITORING → LOUDSPEAKERS, the M495 of each zone): the **AMB** key under TALK. Its name opens
+It works in two places:
+
+- **In each venue PA zone** (MONITORING → LOUDSPEAKERS, the M495 of each zone): the **AMB** key under TALK. Its name opens
   one red list: CONT or GATED, then the sensing microphone (any flow). A microphone picked switches AMB in. It works on
   the zone's programme before LEVEL, so the talkback is not raised.
-- **As a keyed insert** on any flow (its RECEIVER the programme, its KEY the sensing microphone), output
-  `<source>.Compensated`, for the PROCESSING → LEVEL bucket ([`web/M417.ts`](web/M417.ts), `m417Faces(n)`).
+- **As a keyed insert** on any flow, in the Audio Tap (`/api/racks`, id `M417`): its RECEIVER is the programme, its KEY the
+  sensing microphone, its output `<source>.Compensated`. Its face is ready ([`web/M417.ts`](web/M417.ts), `m417Faces(n)`),
+  but no bucket of the XTM shows it yet (2026-12-17).
 
-| Part | What it does |
+Hang the sensing microphone over the crowd, away from the loudspeakers. Pick GATED when it still hears them. Pick CONT when the
+programme has no pauses, and set LEAK. Push SET when the house is as you want it at unity gain.
+
+## Controls
+
+| Control | What it does |
 |---|---|
 | screen (red dot matrix) | the crowd in the sensing microphone, dBFS |
 | GAIN 1 3 6 10 15 | the programme raised that many dB or more |
@@ -27,11 +35,15 @@ It stands in two places:
 | SET | the crowd now becomes REF (sound check, the house as it is) |
 | IN | in or out (out: straight through) |
 
-**How.** The crowd's power is averaged over RESPONSE / 8; the gain it asks for moves at most 40 dB per RESPONSE, a
+## How it works
+
+The crowd's power is averaged over RESPONSE / 8; the gain it asks for moves at most 40 dB per RESPONSE, a
 little each sample, as the POD16's fades do. The pause detector is the A566 DIALOG detector's timing (20 ms, held
 0.25 s). Not late. Every programme channel gets the same gain; the KEY's channels are summed.
 
-**Where the code is.** This repo holds both halves: the DSP, Rust in [`rust/`](rust/) (crate `wbs-ambient-compensator`,
+## Where the code is
+
+This repo holds both halves: the DSP, Rust in [`rust/`](rust/) (crate `wbs-ambient-compensator`,
 `cargo test` there), and the face, [`web/M417.ts`](web/M417.ts).
 [Ward-Beck-Plugin-Core](https://github.com/WardBeckSystems/Ward-Beck-Plugin-Core) takes the crate by git URL and wraps it
 as a keyed insert (`inserts/src/repo_modules.rs`, golden `inserts/tests/golden/M417.json`); the

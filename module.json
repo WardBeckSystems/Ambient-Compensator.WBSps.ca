@@ -1,0 +1,23 @@
+{
+  "modules": [
+    {
+      "model": "M417",
+      "name": "Ambient Compensator",
+      "does": "THE PROGRAMME FOLLOWS THE CROWD",
+      "view": "level",
+      "archive": null,
+      "from": null,
+      "core": { "repo": "WardBeckSystems/Ambient-Compensator.WBSps.ca", "path": "rust/src", "crate": "wbs-ambient-compensator" },
+      "engine": { "plugin": "racks", "device": "M417.*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH the bottom screw to open RECEIVER.",
+        "PICK the programme at RECEIVER.",
+        "PICK the crowd microphone at KEY.",
+        "PUSH SET with the crowd at its normal.",
+        "TURN MAX GAIN to set the limit.",
+        "WATCH GAIN dB light as the crowd grows."
+      ]
+    }
+  ]
+}
