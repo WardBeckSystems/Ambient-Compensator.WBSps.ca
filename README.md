@@ -35,12 +35,13 @@ Hold the model number M417 for 0.6 s: the board opens.
 <!-- made:use -->
 Open the XTM at [#loudspeakers-2](https://xtm.wbsps.ca/#loudspeakers-2). The [Ward-Beck Audio Tap](https://github.com/WardBeckSystems/Ward-Beck-Audio-Tap) must run on the same computer.
 
-1. PUSH the bottom screw. PICK the programme.
-2. PICK the crowd microphone at KEY, below it.
-3. PUSH the screw again to close it.
-4. PUSH SET with the crowd at its normal.
-5. TURN MAX GAIN to set the limit.
-6. WATCH GAIN dB light as the crowd grows.
+1. PUSH the bottom screw.
+2. PICK the programme at RECEIVER.
+3. PICK the crowd microphone at KEY, below it.
+4. PUSH the screw again to close it.
+5. PUSH SET with the crowd at its normal.
+6. TURN MAX GAIN to set the limit.
+7. WATCH GAIN dB light as the crowd grows.
 <!-- /made:use -->
 
 It works in two places:

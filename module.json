@@ -11,7 +11,8 @@
       "engine": { "plugin": "racks", "device": "M417.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw. PICK the programme.",
+        "PUSH the bottom screw.",
+        "PICK the programme at RECEIVER.",
         "PICK the crowd microphone at KEY, below it.",
         "PUSH the screw again to close it.",
         "PUSH SET with the crowd at its normal.",
