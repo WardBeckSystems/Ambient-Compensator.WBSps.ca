@@ -3,10 +3,10 @@
   "modules": [
     {
       "model": "M417",
-      "keys": 5,
+      "keys": 4,
       "lit": [
-        1,
-        4
+        0,
+        3
       ],
       "dm": [
         "--- dBFS",
@@ -15,25 +15,25 @@
     },
     {
       "model": "M402G",
-      "keys": 3,
+      "keys": 2,
       "lit": [
-        2
+        1
       ],
       "dm": []
     },
     {
       "model": "M402G",
-      "keys": 3,
+      "keys": 2,
       "lit": [
-        2
+        1
       ],
       "dm": []
     },
     {
       "model": "M402G",
-      "keys": 3,
+      "keys": 2,
       "lit": [
-        2
+        1
       ],
       "dm": []
     }
