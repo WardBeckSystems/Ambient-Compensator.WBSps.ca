@@ -11,9 +11,9 @@ It works in two places:
 - **In each venue PA zone** (MONITORING → LOUDSPEAKERS, the M495 of each zone): the **AMB** key under TALK. Its name opens
   one red list: CONT or GATED, then the sensing microphone (any flow). A microphone picked switches AMB in. It works on
   the zone's programme before LEVEL, so the talkback is not raised.
-- **As a keyed insert** on any flow, in the Audio Tap (`/api/racks`, id `M417`): its RECEIVER is the programme, its KEY the
-  sensing microphone, its output `<source>.Compensated`. Its face is ready ([`web/M417.ts`](web/M417.ts), `m417Faces(n)`),
-  but no bucket of the XTM shows it yet (2026-12-17).
+- **As a keyed insert** on any flow: the first module of the GEQ bucket (MONITORING → LOUDSPEAKERS, the second page),
+  before the three M402G Graphic Equalizers. Its RECEIVER is the programme, its KEY the sensing microphone, its output
+  `<source>.Compensated`, which an M402G can take. The Audio Tap runs it (`/api/racks`, id `M417`).
 
 Hang the sensing microphone over the crowd, away from the loudspeakers. Pick GATED when it still hears them. Pick CONT when the
 programme has no pauses, and set LEAK. Push SET when the house is as you want it at unity gain.

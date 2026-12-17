@@ -1,5 +1,7 @@
 {
-  "views": [],
+  "views": [
+    {"view": "loudspeakers", "tab": 2, "minModules": 4, "models": ["M417", "M402G"], "selectors": {"[data-ir-face=\"M417\"] [data-ir-screen]": 1}}
+  ],
   "rust": {"manifest": "modules/Ambient-Compensator.WBSps.ca/rust/Cargo.toml"},
   "api": [
     {"path": "/api/racks", "keys": ["modules", "racks"]}

@@ -21,8 +21,8 @@ From the XTM ([XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca), w
 node tools/module-test.mjs Ambient-Compensator.WBSps.ca
 ```
 
-It runs what [test/module-test.json](test/module-test.json) lists: links, the DSP tests, `/api/racks` when the Tap
-answers.
+It runs what [test/module-test.json](test/module-test.json) lists: links, the DSP tests, the M417 shown in LOUDSPEAKERS
+(second page), and `/api/racks` when the Tap answers.
 
 ## By hand
 
@@ -35,5 +35,5 @@ Start the Audio Tap (`http://localhost:8467`) and open the XTM, MONITORING → L
 3. Pick GATED in the same list (the name reads AMB G): with the programme playing, the gain holds; in its pauses it
    follows the crowd.
 4. AMB pressed again: out, the programme at its LEVEL. NO MICROPHONE in the list: out.
-5. As an insert (its face is in no bucket yet: POST `/api/racks`): RECEIVER the programme, KEY the microphone; the screen shows the crowd in dBFS,
+5. As an insert (LOUDSPEAKERS, second page, first on the left): RECEIVER the programme, KEY the microphone; the screen shows the crowd in dBFS,
    the GAIN lamps the gain; SET at sound check makes the crowd now REF.

@@ -74,6 +74,6 @@ export const M417: InsertFace = {
   screens: (m) => ({ noise: noise(m) }),
 };
 
-/** The M417s of a rack (ids M417, M417.2 …). Why: the rack that holds them (PROCESSING → LEVEL) takes them as a list. */
+/** The M417s of a rack (ids M417, M417.2 …). Why: the rack that holds them (MONITORING → LOUDSPEAKERS, before the M402Gs) takes them as a list. */
 export const m417Faces = (count: number): InsertFace[] =>
   Array.from({ length: count }, (_, i) => ({ ...M417, id: i ? `M417.${i + 1}` : 'M417' }));

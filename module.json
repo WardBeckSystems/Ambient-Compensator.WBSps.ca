@@ -4,7 +4,7 @@
       "model": "M417",
       "name": "Ambient Compensator",
       "does": "THE PROGRAMME FOLLOWS THE CROWD",
-      "view": "level",
+      "view": "loudspeakers",
       "archive": null,
       "from": null,
       "core": { "repo": "WardBeckSystems/Ambient-Compensator.WBSps.ca", "path": "rust/src", "crate": "wbs-ambient-compensator" },
