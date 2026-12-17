@@ -11,9 +11,9 @@
       "engine": { "plugin": "racks", "device": "M417.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [
-        "PUSH the bottom screw to open RECEIVER.",
-        "PICK the programme at RECEIVER.",
-        "PICK the crowd microphone at KEY.",
+        "PUSH the bottom screw. PICK the programme.",
+        "PICK the crowd microphone at KEY, below it.",
+        "PUSH the screw again to close it.",
         "PUSH SET with the crowd at its normal.",
         "TURN MAX GAIN to set the limit.",
         "WATCH GAIN dB light as the crowd grows."
