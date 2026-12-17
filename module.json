@@ -7,7 +7,7 @@
       "view": "loudspeakers",
       "archive": null,
       "from": null,
-      "core": { "repo": "WardBeckSystems/Ambient-Compensator.WBSps.ca", "path": "rust/src", "crate": "wbs-ambient-compensator" },
+      "core": { "repo": "WardBeckSystems/M417-Ambient-Compensator.WBSps.ca", "path": "rust/src", "crate": "wbs-ambient-compensator" },
       "engine": { "plugin": "racks", "device": "M417.*" },
       "io": { "in": "audio", "out": "audio" },
       "guide": [

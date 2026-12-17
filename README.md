@@ -1,9 +1,9 @@
-# Ambient-Compensator.WBSps.ca
+# M417-Ambient-Compensator.WBSps.ca
 
 <!-- made:top -->
 | Module | What it does | Live module | Archive document | Core code |
 |---|---|---|---|---|
-| **M417 Ambient Compensator** | THE PROGRAMME FOLLOWS THE CROWD | [#loudspeakers-2](https://xtm.wbsps.ca/#loudspeakers-2) | new module | [wbs-ambient-compensator](https://github.com/WardBeckSystems/Ambient-Compensator.WBSps.ca/tree/main/rust/src) |
+| **M417 Ambient Compensator** | THE PROGRAMME FOLLOWS THE CROWD | [#loudspeakers-2](https://xtm.wbsps.ca/#loudspeakers-2) | new module | [wbs-ambient-compensator](https://github.com/WardBeckSystems/M417-Ambient-Compensator.WBSps.ca/tree/main/rust/src) |
 <!-- /made:top -->
 
 **M417 Ambient Compensator** (2026|59), a module of the Ward-Beck XTM. The concourse and seating zones of an arena or
@@ -160,7 +160,7 @@ All of them, with their values now: `GET /api/params`.
 <!-- made:hooks -->
 ### DSP and engine
 
-Crate [`wbs-ambient-compensator`](https://github.com/WardBeckSystems/Ambient-Compensator.WBSps.ca/tree/main/rust/src). The code states no latency.
+Crate [`wbs-ambient-compensator`](https://github.com/WardBeckSystems/M417-Ambient-Compensator.WBSps.ca/tree/main/rust/src). The code states no latency.
 
 | Public item | What it does |
 |---|---|
@@ -194,7 +194,7 @@ In `Cargo.toml`:
 
 ```toml
 [dependencies]
-wbs-ambient-compensator = { git = "https://github.com/WardBeckSystems/Ambient-Compensator.WBSps.ca" }
+wbs-ambient-compensator = { git = "https://github.com/WardBeckSystems/M417-Ambient-Compensator.WBSps.ca" }
 ```
 
 The example [rust/examples/use_it.rs](rust/examples/use_it.rs):
